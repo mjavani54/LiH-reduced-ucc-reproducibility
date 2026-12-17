@@ -1,0 +1,20 @@
+{
+  "src/lih_phase2b_exhaustive_support.py": "765dd074b188acd1afcdd02bca7e9dcf7af48af7bc657e2f04ea6f1fdf421dac",
+  "src/lih_phase3_geometry_transfer.py": "69928f57855d5cd3e16acd1448f6bd7161ad5e8c814c1560c0b214836d1417bd",
+  "src/lih_phase4_ansatz_diagnosis.py": "af2f424bb701da5df648766a4b14f431305903d431cbb4c9a21e6125db40f4e6",
+  "src/lih_phase5_compact_uccsd_ablation.py": "3a800e160227381832cc5ecfec1e9a791a401f5a1bc8ccb799a0f6642f199a76",
+  "src/lih_phase6_mechanism_analysis.py": "287321159702bed8163a40737ef2f50fbc7cee47f1c8a0e9034c8423792cbe3a",
+  "src/lih_phase7a1_orbital_embedding_diagnostic.py": "f13818abef8da1ab3da8d2ef5b4a4c2e7fa62d72fa9ffef9559f1fefcf4f52c5",
+  "src/lih_phase7a2_rotated_hamiltonian_audit.py": "a1d27c6d4b59f87a0bab866fc7e358899f8a04bafee2dd2de895585ac6943651",
+  "src/lih_phase7a_cross_basis_transfer.py": "6f53e491378ea8e2e79023bd42fbcbde1113dd4f44485d2a927e61b82b8fc7ad",
+  "src/lih_phase7b_cross_basis_support_transfer.py": "8e4a3ce4918bf5dc8e6a5cedf46c73933749eeee9c670655e0b917e069288178",
+  "src/lih_phase7c_expanded_space_augmentation.py": "5d7d4c2d41847fe62d56bebb556504822d50c6116a90b98b374c1e28c0a2ade6",
+  "src/lih_phase7d_frozen_qiskit_confirmation.py": "85a8ec1a2244ecf9d7917a2687951a690f437b20b3691265b567892502450318",
+  "src/lih_reference_failure_diagnostics.py": "e9078927845e73fb61f83030764b224a5f77f3f15e68bcef7a0af65f48490d44",
+  "post_review_extension/lih_benchmark_extension.py": "cdfd5483408bdf2f1bb0dfb91f27af939cbf5fe87ee5f22111cba1b0ebb80c79",
+  "post_review_extension/results/benchmark_hamiltonian_audit.json": "cc7dbfcd351836a43beebe58e0a8be8d7e36da4534ee07614f01750b87ffab8f",
+  "post_review_extension/results/benchmark_hamiltonians.npz": "8b53fcffadf05b78e7176a7999c22fa1e9d3e0d576b3b0d003d065c53943f1be",
+  "post_review_extension/results/ranking_sensitivity_rankings.json": "b6a1add41dd3664123835cae07cd2d8cc10aa6ea2650cc99e6c67dd3c038836c",
+  "post_review_extension/results/spin_partner_block_ranking.json": "717807908f5e8930b3977ae78d07df8cba697285d75983369e94fdb6cbed2862",
+  "results/phase7d/phase7d_frozen_confirmation_support.json": "ee034e4734cc908a9aeb028ce04c0f8d34e9ffe8de640e9b88fbfd8690a7eed0"
+}

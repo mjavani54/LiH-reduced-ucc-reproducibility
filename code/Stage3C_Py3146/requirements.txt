@@ -1,0 +1,6 @@
+# run_wsl.sh adds Qiskit 2.5.2 or 2.6.3 in separate environments
+qiskit-nature==0.8.0
+qiskit-algorithms==0.4.0
+numpy==2.3.5
+scipy==1.17.0
+rustworkx==0.18.1

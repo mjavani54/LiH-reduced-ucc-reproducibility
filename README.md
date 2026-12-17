@@ -1,114 +1,59 @@
-# Symmetry-aware factorized-UCC selection and transfer: reproducibility materials
+# Electronic supplementary data and code | Mohammad H. Javani
+When excitation screening misses useful singles: a study of factorized unitary coupled cluster in LiH, H₄ and BeH₂
 
-This repository accompanies the manuscript:
 
-> **Symmetry-aware selection and transfer of factorized UCC operators in LiH and linear H4**  
-> Mohammad H. Javani
+## Verify the published calculations from saved records
 
-It contains the frozen historical calculation record plus the separately dated post-review extension used in the revised manuscript. The extension adds held-out LiH geometries, same-pool fermionic ADAPT comparisons, exhaustive and matched controls, ranking-sensitivity tests, matched circuit resources, and a four-electron linear-H4 boundary test.
+Extract revised_manuscript_code.zip into a new directory. Keep the ZIPs in
+upload/ compressed. Open a terminal in the directory containing this README.
+Use Python 3.10 or newer. On Linux, WSL or macOS:
 
-## Revised result and claim boundary
+    python3 verify_records.py
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install numpy matplotlib
+    python replay.py
+    python extract5c.py
+    python Stage5C_figures/plot.py
 
-For the frozen-core LiH/6-31G 2e,10o model, Partner-47 gives a maximum absolute energy error of `1.68754e-14 Ha`, maximum `<S^2>` of `1.11571e-13`, and maximum final gradient infinity norm of `4.40778e-08` over three selection geometries and four held-out geometries. The selected support is identical to the converged 47-member support from ideal same-pool fermionic ADAPT at all three selection geometries.
+The first command checks SHA-256 digests and selected numerical relationships
+using the standard library. Run it before regenerating files. The installation
+step requires access to packages; the checks themselves run offline.
 
-The 46-to-47 result is controlled directly: only E17 among all 53 one-operator additions to Boundary-46 reaches strict numerical agreement, while none of 100 size-, composition-, Reduced-10-, and partner-closure-matched random supports reaches chemical accuracy. Under matched abstract compilation, Partner-47 uses 6006 CNOTs and depth 6670, approximately 53% below Full-99.
+The independent NumPy replay constructs determinant rotations from recorded
+operators and evaluates energies using saved angles and Hamiltonians.
+It checks 42 direct-screening, 543 frozen-support and interaction, 640 H4,
+2560 BeH2 and 385 order records. A pass requires 4,170 energies and a maximum
+absolute difference below 1e-10 Ha in each group. This does not repeat SCF,
+optimization, timing or compilation, or certify a global minimum.
 
-The conclusion is deliberately bounded. The four additional LiH geometries were designed after peer review rather than prospectively preregistered. In linear H4/STO-3G, both the frozen 10-operator support and full 26-operator factorized UCCSD exceed chemical accuracy at stretched spacings. The repository therefore supports a validated selection-and-testing workflow, not molecular universality, formal spin adaptation, or near-term quantum advantage.
+The final two commands regenerate six numerical CSVs and sources.csv, then
+Figures 1-4 in PNG, PDF and SVG under Stage5C_figures/. These commands
+overwrite working copies. Keep the distributed ZIP unchanged.
 
-## Frozen historical result
+## Repeating the calculations
 
-For frozen-core LiH/6-31G in the 2e,10o active space, the originally archived 47-operator support reproduced the exact active-space energies at all three confirmation geometries with:
+Each code subdirectory is a self-contained working directory. Follow its README and install the stated dependencies in a separate clean environment. Use the full mode, not smoke, for scientific results. Keep reruns separate from upload/ (original run records). Python 3.12 examples in individual guides are distinct from the recorded environment. No upload or transfer is required. The recorded runs used Linux under WSL with Python 3.14.6; consult environment.json or protocol.json inside each result ZIP for versions and hashes. For compilation use the supplied 3.14.6 script and both Qiskit environments. This is not a single shared environment. Do not infer identical timings across hosts or identical solutions in near ties. Several steps bundle frozen upstream inputs; rerunning an upstream step does not replace them automatically.
 
-- worst absolute energy error: `2.8108715355301683e-10 Ha`;
-- maximum `<S^2>`: `2.587583823799815e-09`;
-- 47 operators instead of the 99-operator UCCSD control;
-- Phase-7D support fingerprint: `0049b07d140790c3d87336bccf293a344fa527001526b014fd074e6c8a2ac082`;
-- Phase-7D protocol fingerprint: `454022626abb6f3096e3fda104e2d34c05050eee9a63176c50a62423e8b3c6aa`.
+## Map from results to files
+- Figure 1a: code/LiH_Stage1 → upload/results_full.zip. summary.json keys 0 and 2. Rankings use the identical Hamiltonian for optimization. Historical source commit 044a7ea69fb648b500348b2328859611edde4a13 in https://github.com/mjavani54/LiH-reduced-ucc-reproducibility.
+- Rotation and cap checks: LiH_Stage2C → stage2c_full.zip. Anchor development: LiH_Stage2D1 → stage2d1_full.zip. These are development records, not additional validation cases.
+- Figures 1b and 2: LiH_Stage2D2 → stage2d2_full.zip. results.json A38/B40 and mechanism. In interaction.csv mask 0 = common support; 4 adds the eight-factor block, 8 the pair {62,94}, 12 both. Within each background add 1 for S and 2 for D. Energies in JSON are Ha; plotted errors in CSV are mHa. Distances are Å.
+- Figure 3: Stage2D3 → stage2d3_full.zip (full reference); Stage2D4 → stage2d4_full.zip (subsets, errors in mHa). RMS prefixes are mask lists in protocol.json. H4 violates the positive-gap screen. Exploratory records are not confirmatory results.
+- Order controls: Stage3A → stage3a_full.zip. Run report.py on that ZIP from its code directory to regenerate the overlap and order tables.
+- Cost: Stage3B → stage3b_full.zip. Add setup once per repeat for fixed selection. Use the median of totals over repeats, not a sum of per-geometry medians. ADAPT crossings are retrospective.
+- Figure 4: Stage3C_Py3146 → Stage3C_WSL_results.zip. Use full_*_paired.csv for matched comparisons, full_*_raw.csv for CX and depth, ladder_* for the alternative synthesis. Each topology/version/threshold at level 3 has 8 LiH geometries × 3 seeds. Comparisons share geometries.
+ 
+Input snapshots and legacy controls are retained for provenance. No credentials, quantum hardware, or hardware measurements are needed. See the supplied licence files for source terms.
 
-This historical record is retained unchanged so the revised claims can be audited against the originally deposited calculations.
+## Provenance
 
-## Release-candidate warning
-
-This is **version 0.10.0, not the final archival release**. One shared source file available during repository assembly, `lih_reference_failure_diagnostics.py`, was truncated mid-statement at exactly 16 KiB. Its surviving code was preserved and the API required by the later scripts was reconstructed. The reconstructed file compiles, but it is not a byte-identical copy of the helper used for the original calculations.
-
-Before assigning version 1.0.0 or depositing on Zenodo, replace that helper with the exact file from the original calculation machine and execute the release checklist in [`docs/PUBLIC_RELEASE_CHECKLIST.md`](docs/PUBLIC_RELEASE_CHECKLIST.md). Full details and checksums are in [`docs/SOURCE_PROVENANCE.md`](docs/SOURCE_PROVENANCE.md).
-
-## Repository contents
-
-```text
-analysis/                Historical figure-generation code
-docs/                    Reproduction guide, data dictionary, provenance, release checklist
-figures/                 Manuscript graphics, including the revised graphical abstract
-post_review_extension/   New scripts, outputs, figures, checksums, and verifier
-results/                 Archived processed outputs and frozen JSON records
-scripts/                 Historical verification and reproduction entry points
-src/                     Phase 2B through Phase 7D calculation scripts
-```
-
-The Wiley manuscript template, publisher artwork, local checkpoints, `__pycache__` files, operating-system metadata, and incomplete Phase-7B execution stages are intentionally excluded.
-
-## Quick verification
-
-Both processed-data verifiers use only the Python standard library:
-
-```bash
-python scripts/verify_package.py
-python post_review_extension/verify_post_review_extension.py
-```
-
-The first command verifies the frozen historical record, fingerprints, completion flags, expected geometries and variants, numerical thresholds, and the memory-safe full-statevector spot check. The second verifies every post-review file hash plus the held-out LiH result, exhaustive and matched controls, ADAPT support identity, ranking stability, circuit-resource ordering, and stretched-H4 boundary.
-
-After an intentional repository change, regenerate both manifests and verify again:
-
-```bash
-python post_review_extension/verify_post_review_extension.py --write-manifest
-python scripts/generate_manifest.py
-python scripts/verify_package.py
-python post_review_extension/verify_post_review_extension.py
-```
-
-## Recreate the figures
-
-Create the historical environment first, then run:
-
-```bash
-conda env create -f environment.yml
-conda activate lih-reduced-ucc
-bash scripts/reproduce_figures.sh
-```
-
-Regenerate the five revised figures and graphical abstract with:
-
-```bash
-python post_review_extension/make_revision_figures.py
-python post_review_extension/make_graphical_abstract.py
-```
-
-## Full numerical rerun
-
-The Phase-7A through Phase-7D historical pipeline can be launched with:
-
-```bash
-bash scripts/run_phase7_pipeline.sh
-```
-
-This is a long, CPU- and memory-intensive calculation. It is not run by the quick verifier. The Phase-7D statevector check uses explicit Pauli-evolution circuit synthesis and avoids constructing a dense `2^20 x 2^20` operator, which would require 16 TiB in complex128 format.
-
-The new calculations can be rerun from the commands in [`post_review_extension/README.md`](post_review_extension/README.md). For the distinction between archived-result verification, figure reproduction, and a numerical rerun, see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-## Environment status
-
-The original calculation environment was not exported at run time. Root `environment.yml` and `requirements.txt` therefore describe a compatible reconstruction target; they are not an exact historical lock file. The post-review environment is pinned separately in `post_review_extension/requirements.txt` and records the versions used for the new calculations. Capture the environment that passes a final historical rerun with:
-
-```bash
-bash scripts/capture_environment.sh
-```
-
-## Citation and archival release
-
-Citation metadata are provided in `CITATION.cff`. After the final repository audit, create an archival release and Zenodo DOI, then add that DOI to `CITATION.cff`, this README, and the manuscript Data and Code Availability statement.
-
-## License
-
-The repository is released under the MIT License. See `LICENSE`.
-
+This release adds an independent replay adapted to read extracted files.
+The calculation programs, frozen inputs and nine result ZIPs are unchanged
+from the Stage 5E supplement (original archive SHA-256: 89cefecccc0b6697e5c198ee2378d5aff9258808897b83c001ce47874ac6d090).
+The historical repository had a truncated lih_reference_failure_diagnostics.py.
+The bundled working copy is a reconstruction, not a byte-identical recovery
+of the original historical source. Use the bundled versions for these runs.
+Internal stage names identify experiments; they do not require downloading
+earlier releases. This archive focuses on the revised manuscript, not every
+exploratory script used during development.
