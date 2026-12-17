@@ -1,28 +1,44 @@
 cff-version: 1.2.0
-message: "If you use this software or data, please cite the accompanying manuscript and the archived repository release."
-title: "Reproducibility materials for symmetry-aware selection and transfer of factorized UCC operators in LiH and linear H4"
+message: "If you use this software or its numerical data, please cite this versioned reproducibility package and the accompanying manuscript when available."
+
+title: "Reproducibility materials for When excitation screening misses useful singles: a study of factorized unitary coupled cluster in LiH, H₄ and BeH₂"
+
 type: software
+
 authors:
   - family-names: Javani
     given-names: Mohammad H.
     affiliation: "Department of Cyber-Physical Systems, Clark Atlanta University"
-version: 0.10.0
-date-released: 2026-10-12
-license: MIT
-keywords:
-  - variational quantum eigensolver
-  - unitary coupled cluster
-  - quantum chemistry
-  - LiH
-  - linear H4
-  - ADAPT-VQE
-  - active-space methods
-  - Qiskit
-preferred-citation:
-  type: article
-  title: "Symmetry-aware selection and transfer of factorized UCC operators in LiH and linear H4"
-  authors:
-    - family-names: Javani
-      given-names: Mohammad H.
-  year: 2026
 
+version: "2.0.0"
+date-released: 2026-12-17
+license: MIT
+
+repository-code: "https://github.com/mjavani54/LiH-reduced-ucc-reproducibility"
+
+url: "https://github.com/mjavani54/LiH-reduced-ucc-reproducibility/releases/tag/v2.0.0"
+
+abstract: >
+  Computational scripts, numerical records, independent
+  energy-reconstruction tools, and figure-generation scripts
+  supporting a study of excitation screening and factorized
+  unitary coupled cluster in LiH, H4, and BeH2.
+  The package includes excitation-screening benchmarks,
+  operator-ordering controls, circuit compilation analysis,
+  and reproducibility instructions.
+
+keywords:
+  - quantum computing
+  - quantum chemistry
+  - variational quantum eigensolver
+  - factorized unitary coupled cluster
+  - excitation screening
+  - operator ordering
+  - doubles-mediated effects
+  - active-space methods
+  - LiH
+  - H4
+  - BeH2
+  - ADAPT-VQE
+  - Qiskit
+  - scientific reproducibility
